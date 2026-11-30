@@ -2,8 +2,8 @@
   "source": "@Kubai087",
   "series": "999 个小技巧，让你 Vibe 的产品更有质感",
   "profile": "https://x.com/Kubai087",
-  "collected_at": "2026-11-26T10:35:33+08:00",
-  "count": 25,
+  "collected_at": "2026-11-30T10:30:15+08:00",
+  "count": 26,
   "items": [
     {
       "num": 1,
@@ -738,7 +738,35 @@
         "preview_height": 1066,
         "preview_embedded": true
       }
+    },
+    {
+      "num": 26,
+      "title": "让浮层学会避让",
+      "date": "2026-11-29",
+      "main_url": "https://x.com/Kubai087/status/2127034023092605166",
+      "tip": "999 Design Tips · 026 让浮层学会避让\n\n这一期提到的内容，是 AI 生成界面时非常容易忽略的细节。附带一个 Prompt，可基于这套规则帮你快速排查与优化浮层定位，直接抄 ⬇️\n\n对于 Tooltip、菜单、弹窗这类组件，由于其内部元素内容不定，且客户端/网页视窗的大小不定，需要考虑其在极限状态的显示效果。\n\n1. 当菜单过长且超出视窗时，应使其翻转至另一方向。若菜单长度依然超出视窗高度，应使其容器渲染在视窗内，并设定好外边距，其内部内容滚动显示。唤起菜单后，若光标在菜单外滚动，应使菜单即刻淡出。\n\n2. 当弹窗内容较多时，需始终保持标题行、底部操作行可见，只在弹窗中滚动显示内容。若内容经常较多，推荐使用抽屉代替弹窗——移动端建议直接使用通栏抽屉，自下而上延展内容。\n\n3. 当 Tooltip 超出视窗外时，应使其翻转至另一方向。如果 Tooltip 存在箭头，可设置八个方向，基于距离边缘的距离动态选择。\n\n4. 任意浮层，特别是 Tooltip，应该避开固定吸底和吸顶的元素容器。",
+      "prompts": [
+        {
+          "part": 1,
+          "text": "Prompt\n\nCheck the overlay components my product already has (menus and dropdowns, popovers, tooltips, toasts and dialogs), find where each one breaks at the extremes (by an edge of the window, low on a long page, under a sticky header, above a fixed bottom bar, with long content), and fix the cause in the component, so every place that uses it gets the fix. Diagnose first, and change only what I approve. Work inside my code and components, and do not add a dependency without asking. Every value below is a default to start from.\n\n0. Diagnose\n- List each overlay component, where it is defined (my own, or a library: Floating UI, Radix, MUI, Ant Design), and how it is placed today: preferred side, offset, whether it flips, shifts or caps its height, what it measures against, whether it is rendered in a portal, and when it places itself again.\n- Find what stays fixed on screen (sticky headers, bottom bars) and any clipping or scrolling container between an overlay and the window.\n- Find the places where each one fails: the last rows of a long list, the right end of a header, inside a scrolling panel, a dialog with its longest content. Trace each failure to its cause in the component, not to the page it shows up on.\n\n1. The room\n- Every overlay stays inside the window less 16px on each side. In the page, also less the sticky header and any fixed bottom bar; modal layers cover the bars. Render overlays in a portal.\n- Place it again on open, on scroll, on resize and when its own size changes, not once only.\n\n2. Menus and dropdowns\n- 8px from the trigger. When the preferred side has no room, flip to the other side, then shift along it into the room.\n- When it is still too tall, cap it to the room and let it scroll inside.\n- When the page scrolls while the pointer is outside the menu, fade it out and close it.\n- With Floating UI: offset(8), flip, shift and size with padding 16, and autoUpdate.\n\n3. Dialogs\n- No taller than the window less 16px. The title bar and the button bar stay put; only the content between them scrolls, with a 1px line where it passes under them.\n- Where the content is often long, suggest a side drawer on desktop and a full-width bottom sheet on phones, and ask me before changing.\n\n4. Tooltips\n- By an edge, flip to the opposite side or shift along it; the arrow keeps pointing at the trigger.\n- With an arrow, choose among 8 placements (above, below, left, right and the four corners) by the room on each side.\n- A tooltip that follows the pointer sits clear of the cursor, moves to its other side by an edge, and comes back only once the pointer is 24px further in.\n\n5. Fixed bars\n- No overlay, tooltips above all, covers a sticky header or a bottom bar. Toasts sit 16px above the bottom bar. An overlay whose trigger scrolls under the header hides with it.\n\n6. Report and check\n- Before changing anything, give me one table, one row per component: | Component | Used in | Today | Cases that fail | Cause | Fix | Values |. Ask me which rows to change.\n- Afterwards, go back to every failing case and check that it opens whole, inside the room."
+        }
+      ],
+      "prompt_combined": "Prompt\n\nCheck the overlay components my product already has (menus and dropdowns, popovers, tooltips, toasts and dialogs), find where each one breaks at the extremes (by an edge of the window, low on a long page, under a sticky header, above a fixed bottom bar, with long content), and fix the cause in the component, so every place that uses it gets the fix. Diagnose first, and change only what I approve. Work inside my code and components, and do not add a dependency without asking. Every value below is a default to start from.\n\n0. Diagnose\n- List each overlay component, where it is defined (my own, or a library: Floating UI, Radix, MUI, Ant Design), and how it is placed today: preferred side, offset, whether it flips, shifts or caps its height, what it measures against, whether it is rendered in a portal, and when it places itself again.\n- Find what stays fixed on screen (sticky headers, bottom bars) and any clipping or scrolling container between an overlay and the window.\n- Find the places where each one fails: the last rows of a long list, the right end of a header, inside a scrolling panel, a dialog with its longest content. Trace each failure to its cause in the component, not to the page it shows up on.\n\n1. The room\n- Every overlay stays inside the window less 16px on each side. In the page, also less the sticky header and any fixed bottom bar; modal layers cover the bars. Render overlays in a portal.\n- Place it again on open, on scroll, on resize and when its own size changes, not once only.\n\n2. Menus and dropdowns\n- 8px from the trigger. When the preferred side has no room, flip to the other side, then shift along it into the room.\n- When it is still too tall, cap it to the room and let it scroll inside.\n- When the page scrolls while the pointer is outside the menu, fade it out and close it.\n- With Floating UI: offset(8), flip, shift and size with padding 16, and autoUpdate.\n\n3. Dialogs\n- No taller than the window less 16px. The title bar and the button bar stay put; only the content between them scrolls, with a 1px line where it passes under them.\n- Where the content is often long, suggest a side drawer on desktop and a full-width bottom sheet on phones, and ask me before changing.\n\n4. Tooltips\n- By an edge, flip to the opposite side or shift along it; the arrow keeps pointing at the trigger.\n- With an arrow, choose among 8 placements (above, below, left, right and the four corners) by the room on each side.\n- A tooltip that follows the pointer sits clear of the cursor, moves to its other side by an edge, and comes back only once the pointer is 24px further in.\n\n5. Fixed bars\n- No overlay, tooltips above all, covers a sticky header or a bottom bar. Toasts sit 16px above the bottom bar. An overlay whose trigger scrolls under the header hides with it.\n\n6. Report and check\n- Before changing anything, give me one table, one row per component: | Component | Used in | Today | Cases that fail | Cause | Fix | Values |. Ask me which rows to change.\n- Afterwards, go back to every failing case and check that it opens whole, inside the room.",
+      "main_post_id": "2127034023092605166",
+      "media": {
+        "type": "video_poster",
+        "media_key": "13_2127029491721736192",
+        "preview_local": "kubai087-media/026.jpg",
+        "preview_remote": "https://pbs.twimg.com/amplify_video_thumb/2127029491721736192/img/hYYJ8fiRc8hMYufL.jpg",
+        "video_remote": "https://video.twimg.com/amplify_video/2127029491721736192/vid/avc1/720x960/58_Mmr5Y1jTlNiAX.mp4",
+        "duration_ms": 65700,
+        "width": 2160,
+        "height": 2880,
+        "preview_width": 800,
+        "preview_height": 1066,
+        "preview_embedded": true
+      }
     }
   ],
-  "media_note": "All 001-025 main posts are amplify videos; previews are mid-frame JPEG posters (~800px)."
+  "media_note": "All 001-026 main posts are amplify videos; previews are mid-frame JPEG posters (~800px)."
 }
